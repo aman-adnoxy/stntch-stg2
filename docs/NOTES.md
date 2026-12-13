@@ -8,8 +8,8 @@ and an SQL-injection hole (#4131); pagination returns exactly `page_size` rows w
 boundary repeats (#4140). Production fixes: cross-tenant note reads now 404;
 `Idempotency-Key` enforced on messages and follow-ups (first-write-wins, tenant-scoped
 unique constraints); lead claim is a conditional UPDATE — atomic and idempotent on
-retry; added `POST /followups/{id}/done`; unknown tenants rejected with 401. Cheap wins:
-input bounds, explicit UTC offsets on the wire, `min_length` validation.
+retry; added `POST /followups/{id}/done`; unknown tenants rejected with 401. Additional
+fixes: input bounds, explicit UTC offsets on the wire, `min_length` validation.
 
 **Verification.** 55 tests passing, 82% line coverage, every endpoint exercised; ruff
 lint and format clean; key behaviors spot-checked against a live server. The suite runs
@@ -57,8 +57,8 @@ Fixed:
   routes and orphan rows on `POST /leads`. The header dependency now validates the
   tenant (401) once, covering every endpoint.
 
-Cheap wins: `within_minutes` bounded to 1–10080; `due_at_utc` now serialized with an
-explicit UTC offset (the column stores UTC but the JSON had none); `min_length=1` on
+Additional fixes: `within_minutes` bounded to 1–10080; `due_at_utc` now serialized with
+an explicit UTC offset (the column stores UTC but the JSON had none); `min_length=1` on
 lead name / note body / message body; legacy `Query.get()` → `Session.get()`.
 
 ## Deliberately left alone

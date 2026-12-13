@@ -577,7 +577,7 @@ def test_followup_different_keys_same_payload_distinct(client, db_session):
     )
 
 
-# ------------------------------------------------------------------ Part 2: B cheap wins
+# ------------------------------------------------------------------ Part 2: B additional fixes
 def test_within_minutes_zero_422(client):
     assert (
         client.get("/followups/due", params={"within_minutes": 0}, headers=HEADERS).status_code
